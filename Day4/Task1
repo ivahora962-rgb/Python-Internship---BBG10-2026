@@ -1,0 +1,109 @@
+# 1 Write a function build_invoice that accepts a customer name as a normal parameter,
+#  any number of item prices using *args, 
+# and any number of extra details such as discount or tax using **kwargs.
+#  The function should print the customer name, the total of all item prices, 
+# and all the extra details.
+def build_invoice(name, *args, **kwargs):
+    print("Customer:", name)
+    print("Total:", sum(args))
+
+    for key, value in kwargs.items():
+        print(key, ":", value)
+
+build_invoice("Arkan", 100, 200, 300, discount=50, tax=20)
+
+# 2 Write a function apply_discount(price, percent=10) 
+# where the discount percent has a default value of 10. 
+# Call it once using only the price, and once using both 
+# arguments with the discount passed as a keyword argumen
+
+def apply_discount(price, percent=10):
+    discount = price * percent / 100
+    print("Final Price:", price - discount)
+
+apply_discount(1000)
+apply_discount(1000, percent=20)
+
+# 3 Using map() and a lambda, convert a list of temperatures
+#  in Celsius into Fahrenheit, where the formula is
+#  (celsius * 9/5) + 32.
+
+celsius = [0, 10, 20, 30, 40]
+
+fahrenheit = list(map(lambda c: (c * 9/5) + 32, celsius))
+
+print(fahrenheit)
+
+# 4 Using filter() and a lambda, take a list of usernames 
+# and keep only the ones that are at least 6 characters long.
+
+names = ["Sarkar", "Raja", "dhamo", "Arkanvhora", "Jack"]
+
+result = list(filter(lambda x: len(x) >= 6, names))
+
+print(result)
+
+# 5 Using functools.reduce(), find the largest number in a
+#  list without using the built in max() function.
+
+from functools import reduce
+
+numbers = [10, 25, 5, 40, 15]
+
+largest = reduce(lambda a, b: a if a > b else b, numbers)
+
+print("Largest Number:", largest)
+
+# 6 Write a recursive function that calculates the sum of all
+#  numbers from 1 to n, where n is passed as an argument. 
+# Do not use a loop or the formula n * (n + 1) / 2, 
+# the function must call itself.
+
+def sum_numbers(n):
+    if n == 0:
+        return 0
+    return n + sum_numbers(n - 1)
+
+print("Sum:", sum_numbers(5))
+
+#7 Write a decorator called timer that prints how long a 
+# function took to run in seconds. Apply it to a function 
+# that calculates the sum of numbers from 1 to 1000000.
+
+import time
+
+def timer(func):
+    def wrapper():
+        start = time.time()
+        func()
+        end = time.time()
+        print("Time taken:", end - start, "seconds")
+    return wrapper
+
+@timer
+def calculate_sum():
+    print(sum(range(1, 1000001)))
+
+calculate_sum()
+
+# 8 Write a decorator called require_positive that checks 
+# if all arguments passed to a function are positive numbers. 
+# If any argument is negative or zero, it should print an error 
+# message and not call the original function at all. Apply it to 
+# a simple divide(a, b) function.
+
+def require_positive(func):
+    def wrapper(a, b):
+        if a <= 0 or b <= 0:
+            print("Error: Numbers must be positive!")
+        else:
+            func(a, b)
+    return wrapper
+
+@require_positive
+def divide(a, b):
+    print("Division:", a / b)
+
+divide(10, 2)
+divide(10, -2)
+divide(0, 5)

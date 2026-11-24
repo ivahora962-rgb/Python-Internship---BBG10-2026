@@ -1,0 +1,111 @@
+# 1Write a function safe_division(a, b)
+# that returns the result of a / b and
+#  handles both ZeroDivisionError and
+#  TypeError separately with two different,
+#  clear error messages.
+
+def safe_division(a, b):
+    try:
+        return a / b
+
+    except ZeroDivisionError:
+        print("Error: Cannot divide by zero.")
+
+    except TypeError:
+        print("Error: Please enter numbers only.")
+
+print(safe_division(10, 2))
+print(safe_division(10, 0))
+print(safe_division(10, "a"))
+# 2.Write a function that takes a list and an index,
+#  and tries to access the value at that index.
+#  If the index does not exist, catch the IndexError
+#  and return None instead of letting the program crash.
+
+def access_value(lst, index):
+    try:
+        return lst[index]
+    except IndexError:
+        return None
+
+print(access_value([10, 20, 30], 1))
+print(access_value([10, 20, 30], 5))
+# 3.Create a custom exception called InvalidAgeError.
+# Write a function register_user(age) that raises this
+# custom exception if the age is below 0 or above 120, 
+# with a clear message describing what went wrong.
+
+class InvalidAgeError(Exception):
+    pass
+
+def register_user(age):
+    if age < 0 or age > 120:
+        raise InvalidAgeError("Invalid age! Age must be between 0 and 120.")
+    else:
+        print("User registered successfully.")
+
+register_user(25)
+register_user(15)
+# 4.Write a function read_file_safely(filename)
+#  that tries to open and read a file. If the file
+#  does not exist, it should catch FileNotFoundError
+#  and return the text "File not found" instead
+#  of crashing the program.
+
+def read_file_safely(filename):
+    try:
+        file = open(filename, "r")
+        return file.read()
+
+    except FileNotFoundError:
+        return "File not found"
+
+print(read_file_safely("text.txt"))
+
+# 5.Write a loop that keeps asking the user to enter
+#  a number between 1 and 10 until they enter a valid one.
+#  Use exception handling to deal with non-numeric input,
+#  and a separate check with a custom raised exception
+#  for numbers outside the 1 to 10 range.
+
+class InvalidNumberError(Exception):
+    pass
+
+while True:
+    try:
+        n = int(input("Enter number (1-10): "))
+
+        if n < 1 or n > 10:
+            raise InvalidNumberError("Number must be between 1 and 10")
+
+        print("Valid number:", n)
+        break
+
+    except ValueError:
+        print("Error: Enter numbers only.")
+
+    except InvalidNumberError as e:
+        print(e)
+
+# 6.Write a function process_order(order) where order 
+# is expected to be a dictionary with "item" and "price" keys. 
+# Use a try-except-else -finally block so that it prints the order 
+# details if everything is fine, prints a clear error if a key is missing, 
+# and always prints "Processing complete" at the very end no matter what happened.
+
+def process_order(order):
+    try:
+        item = order["item"]
+        price = order["price"]
+
+    except KeyError:
+        print("Error: Required key is missing.")
+
+    else:
+        print("Item:", item)
+        print("Price:", price)
+
+    finally:
+        print("Processing complete")
+
+process_order({"item": "Mobile", "price": 15000})

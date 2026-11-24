@@ -1,0 +1,128 @@
+# 1.Write a function that uses a global variable
+#  to keep track of how many times it has been
+#  called in total, across multiple calls.
+#  Call it 4 times and print the final count.
+
+count = 0
+
+def my_function():
+    global count
+    count += 1
+
+my_function()
+my_function()
+my_function()
+my_function()
+
+print("Total calls:", count)
+
+# 2. Write a closure function make_greeting(language)
+#  that returns a function which greets a name in
+#  either English or Hindi depending on the language
+#  passed when make_greeting was first called.
+#  For example, make_greeting("hindi") should return
+#  a function that prints Namaste, <name> when called with a name.
+
+def make_greeting(language):
+    def greet(name):
+        if language == "hindi":
+            print("A slam v.v,", name)
+        else:
+            print("Hello,", name)
+    return greet
+
+g1 = make_greeting("hindi")
+g1("Arkan")
+
+g2 = make_greeting("english")
+g2("Arkan")
+
+# 3. Create two completely independent counters using the same
+#  closure function from the example, and prove they do not
+#  affect each other by calling each one a different number
+#  of times and printing both results.
+
+def make_counter():
+    count = 0
+
+    def counter():
+        nonlocal count
+        count += 1
+        return count
+
+    return counter
+
+c1 = make_counter()
+c2 = make_counter()
+
+c1()
+c1()
+c1()
+
+c2()
+c2()
+
+print("Counter 1:", c1())
+print("Counter 2:", c2())
+
+# 4. Write a function with a nested inner function where
+#  the outer function has a variable status = "pending".
+#  The inner function should change this to "completed" using nonlocal,
+#  and the outer function should print the final status after calling
+#  the inner function.
+
+def outer():
+    status = "pending"
+
+    def inner():
+        nonlocal status
+        status = "completed"
+
+    inner()
+    print("Final status:", status)
+
+outer()
+
+# 5. Write a small script with three variables all named mode,
+#  one global, one inside an outer function, and one inside
+#  an inner function nested inside that outer function.
+#  Print all three at the correct points in the code to
+#  clearly show the LEGB lookup order in action.
+
+mode = "Global"
+
+def outer():
+    mode = "Enclosing"
+
+    def inner():
+        mode = "Local"
+        print("Inner mode:", mode)
+
+    inner()
+    print("Outer mode:", mode)
+
+outer()
+print("Global mode:", mode)
+
+# 6. Write a closure based function make_validator(min_value)
+#  that returns a function which checks if a given number
+#  is greater than or equal to min_value. Create two different
+#  validators with different minimum values and test both with
+#  a few numbers.
+
+def make_validator(min_value):
+    def validate(num):
+        if num >= min_value:
+            print(num, "is Valid")
+        else:
+            print(num, "is Invalid")
+    return validate
+
+v1 = make_validator(10)
+v2 = make_validator(20)
+
+v1(15)
+v1(5)
+
+v2(25)
+v2(15)
