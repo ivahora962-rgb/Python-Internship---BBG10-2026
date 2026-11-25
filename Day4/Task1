@@ -5,7 +5,7 @@
 # and all the extra details.
 def build_invoice(name, *args, **kwargs):
     print("Customer:", name)
-    print("Total:", sum(args))
+    print("total:", sum(args))
 
     for key, value in kwargs.items():
         print(key, ":", value)

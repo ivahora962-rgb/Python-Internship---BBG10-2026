@@ -102,7 +102,7 @@ def outer():
     print("Outer mode:", mode)
 
 outer()
-print("Global mode:", mode)
+print("globa mode:", mode)
 
 # 6. Write a closure based function make_validator(min_value)
 #  that returns a function which checks if a given number

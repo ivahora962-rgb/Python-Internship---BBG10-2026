@@ -82,7 +82,7 @@ while True:
         break
 
     except ValueError:
-        print("Error: Enter numbers only.")
+        print("Error: Enters number only.")
 
     except InvalidNumberError as e:
         print(e)
