@@ -1,7 +1,7 @@
 # 1 Write a function build_invoice that accepts a customer name as a normal parameter,
-#  any number of item prices using *args, 
+# any number of item prices using *args, 
 # and any number of extra details such as discount or tax using **kwargs.
-#  The function should print the customer name, the total of all item prices, 
+# The function should print the customer name, the total of all item prices, 
 # and all the extra details.
 def build_invoice(name, *args, **kwargs):
     print("Customer:", name)

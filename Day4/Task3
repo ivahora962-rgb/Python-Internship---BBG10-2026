@@ -1,8 +1,8 @@
 # 1Write a function safe_division(a, b)
 # that returns the result of a / b and
-#  handles both ZeroDivisionError and
-#  TypeError separately with two different,
-#  clear error messages.
+# handles both ZeroDivisionError and
+# TypeError separately with two different,
+# clear error messages.
 
 def safe_division(a, b):
     try:

@@ -1,7 +1,7 @@
 # 1.Write a function that uses a global variable
-#  to keep track of how many times it has been
-#  called in total, across multiple calls.
-#  Call it 4 times and print the final count.
+# to keep track of how many times it has been
+# called in total, across multiple calls.
+# Call it 4 times and print the final count.
 
 count = 0
 
