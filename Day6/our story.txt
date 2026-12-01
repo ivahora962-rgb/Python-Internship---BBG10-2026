@@ -1,0 +1,4 @@
+He want to build an automation scripts with Python.
+He want to become confident in frontend web development.
+He want to solve real-world problems cleanly without any code.
+2026-07-22
