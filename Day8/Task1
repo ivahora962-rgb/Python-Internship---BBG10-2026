@@ -1,0 +1,145 @@
+#1.Create a base class Person with name and age. 
+# Create a subclass Student that adds a course attribute using super().
+# __init__() to set up the inherited attributes, and adds its own method study().
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+class Student(Person):
+    def __init__(self, name, age, course):
+        super().__init__(name, age)
+        self.course = course
+
+    def study(self):
+        print("Student is studying")
+
+s = Student("Rahul", 20, "Python")
+
+print("Name:", s.name)
+print("Age:", s.age)
+print("Course:", s.course)
+s.study()
+
+#2.Create a base class Employee with a method calculate_salary() 
+# that returns a fixed base salary. Create two subclasses, 
+# Developer and Designer, each overriding calculate_salary() 
+# with their own bonus logic added on top of the base salary using super().
+
+class Employee:
+    def calculate_salary(self):
+        return 20000
+
+class Developer(Employee):
+    def calculate_salary(self):
+        return super().calculate_salary() + 10000
+
+class Designer(Employee):
+    def calculate_salary(self):
+        return super().calculate_salary() + 5000
+
+d = Developer()
+s = Designer()
+
+print("Developer Salary:", d.calculate_salary())
+print("Designer Salary:", s.calculate_salary())
+
+#3.Create a base class Account with a method 
+# get_interest_rate() that returns 4. Create two subclasses, 
+# SavingsAccount and FixedDeposit, each overriding the method 
+# with a different rate. Put all three account types in a list 
+# and loop through them calling get_interest_rate() on each, 
+# without checking the type manually.
+
+class Account:
+    def get_interest_rate(self):
+        return 4
+
+class SavingsAccount(Account):
+    def get_interest_rate(self):
+        return 5
+
+class FixedDeposit(Account):
+    def get_interest_rate(self):
+        return 7
+
+accounts = [Account(), SavingsAccount(), FixedDeposit()]
+
+for a in accounts:
+    print(a.get_interest_rate(), "%")
+
+#4.Create three unrelated classes, Bird, Airplane, 
+# and Drone, each with their own version of a method 
+# called fly(). Write a function that accepts any object 
+# and calls .fly() on it, then test it with all three, 
+# to demonstrate duck typing.
+
+class Bird:
+    def fly(self):
+        print("Bird is flying")
+
+class Airplane:
+    def fly(self):
+        print("Airplane is flying")
+
+class Drone:
+    def fly(self):
+        print("Drone is flying")
+
+def flying(obj):
+    obj.fly()
+
+flying(Bird())
+flying(Airplane())
+flying(Drone())
+
+#5.Build a 3 level inheritance chain: Vehicle 
+# to Car to SportsCar, where each level adds 
+# one new attribute, and SportsCar has a method 
+# that prints information using data from all three levels.
+
+class Vehicle:
+    def __init__(self, brand):
+        self.brand = brand
+
+class Car(Vehicle):
+    def __init__(self, brand, model):
+        super().__init__(brand)
+        self.model = model
+
+class SportsCar(Car):
+    def __init__(self, brand, model, speed):
+        super().__init__(brand, model)
+        self.speed = speed
+
+    def display(self):
+        print(self.brand)
+        print(self.model)
+        print(self.speed)
+
+s = SportsCar("BMW", "M4", "250 km/h")
+s.display()
+
+#6.Create a base class Notification with a method send() 
+# that prints a generic message. Create subclasses 
+# EmailNotification and SMSNotification, each overriding 
+# send() with their own specific message. Store several 
+# notification objects in a list and send all of them in a single loop.
+
+class Notification:
+    def send(self):
+        print("Sending notification")
+
+class EmailNotification(Notification):
+    def send(self):
+        print("Sending Email")
+
+class SMSNotification(Notification):
+    def send(self):
+        print("Sending SMS")
+
+n = [Notification(), EmailNotification(), SMSNotification()]
+
+for i in n:
+    i.send()
