@@ -1,0 +1,174 @@
+#1.Create a class Car with attributes brand, model, and year. 
+#Add a method display_info() that prints all three values in 
+#a single formatted sentence. Create 3 different car objects 
+#and call the method on each.
+
+class Car:
+    def __init__(self, brand, model, year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+
+    def display_info(self):
+        print(f"My car is {self.brand} {self.model}, year {self.year}.")
+
+c1 = Car("Toyota", "Fortuner", 2024)
+c2 = Car("BMW", "X5", 2023)
+c3 = Car("Audi", "A6", 2022)
+
+c1.display_info()
+c2.display_info()
+c3.display_info()
+
+#2.Create a class Counter that uses a class attribute 
+# to track how many Counter objects have been created so far, 
+# across the entire program. Add a class method that returns 
+# this total count. Create 5 objects and print the final count.
+
+class Counter:
+    count = 0
+
+    def __init__(self):
+        Counter.count += 1
+
+    @classmethod
+    def get_count(cls):
+        return cls.count
+
+c1 = Counter()
+c2 = Counter()
+c3 = Counter()
+c4 = Counter()
+c5 = Counter()
+
+#3.Create a class Circle with a radius attribute. 
+# Add a property called area and another property 
+# called circumference, both calculated from the radius, 
+# instead of storing them as plain attributes.
+
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    @property
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+    @property
+    def circumference(self):
+        return 2 * 3.14 * self.radius
+
+c = Circle(5)
+
+print("Area:", c.area)
+print("Circumference:", c.circumference)
+
+#4.Create a class Employee with a private attribute 
+# for salary using double underscore naming. 
+# Add a getter method to read the salary and a 
+# setter method that only allows the salary to increase, 
+# never decrease. Test both a valid increase and an invalid 
+# attempt to decrease it.
+
+class Employee:
+    def __init__(self, salary):
+        self.__salary = salary
+
+    def get_salary(self):
+        return self.__salary
+
+    def set_salary(self, salary):
+        if salary > self.__salary:
+            self.__salary = salary
+            print("Salary increased")
+        else:
+            print("Salary cannot decrease")
+
+e = Employee(20000)
+
+print("Salary:", e.get_salary())
+
+e.set_salary(25000)  # Valid increase
+print("Salary:", e.get_salary())
+
+e.set_salary(15000)  # Invalid decrease
+print("Salary:", e.get_salary())
+
+#5.Create a class Temperature with a property 
+# celsius that has a setter which raises a ValueError 
+# if the value is below -273.15. Add a second read-only 
+# property kelvin that is calculated from celsius.
+
+class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    @property
+    def celsius(self):
+        return self.__celsius
+
+    @celsius.setter
+    def celsius(self, value):
+        if value < -273.15:
+            raise ValueError("Invalid temperature")
+        self.__celsius = value
+
+    @property
+    def kelvin(self):
+        return self.celsius + 273.15
+
+
+t = Temperature(25)
+
+print("Celsius:", t.celsius)
+print("Kelvin:", t.kelvin)
+
+#6.Create a class Rectangle with width and height. 
+# Implement __eq__ so that two rectangles are considered 
+# equal if they have the same area, even if their 
+# width and height are different. Test this with two 
+# rectangles of different shapes but equal area.
+
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def __eq__(self, other):
+        return self.width * self.height == other.width * other.height
+
+
+r1 = Rectangle(4, 6)
+r2 = Rectangle(3, 8)
+
+print(r1 == r2)
+
+#7.Build a small Library class that stores a 
+# list of book titles using a private internal list. 
+# It should have methods to add a book, remove a book 
+# by title, and list all books, with the internal list 
+# never being directly accessible from outside the class.
+
+class Library:
+    def __init__(self):
+        self.__books = []
+
+    def add_book(self, book):
+        self.__books.append(book)
+
+    def remove_book(self, book):
+        self.__books.remove(book)
+
+    def list_books(self):
+        print(self.__books)
+
+
+l = Library()
+
+l.add_book("Python")
+l.add_book("Java")
+l.add_book("C++")
+
+l.remove_book("Java")
+
+l.list_books()
